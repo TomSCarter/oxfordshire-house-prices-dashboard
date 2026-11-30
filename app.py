@@ -51,7 +51,7 @@ st.markdown("""Built by Tom Carter with Plotly and Streamlit.
 The data comes from my [Land Registry cleaning pipeline](https://github.com/TomSCarter/land-registry-cleaning-pipeline), which links HM Land Registry Price Paid Data to Energy Performance Certificates. 
 That link adds floor area and energy rating to each sale, which makes measures such as price per square metre possible.
 \nLimitations: 
-- Category A sales only
+- Standard market sales only (HM Land Registry "category A"). Excludes repossessions, buy-to-let purchases identified by their mortgage, sales to companies and other non-standard transactions.
 - Only sales that could be matched to an Energy Performance Certificate
 - Prices are not adjusted for inflation
 - No data on rentals
