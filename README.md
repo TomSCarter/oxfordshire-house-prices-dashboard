@@ -60,6 +60,10 @@ The aggregated tables the dashboard uses are included in `data/aggregated/`, so 
     pip install -r requirements.txt
     streamlit run app.py
 
+The notebooks and `prepare_data.py` need the full set of libraries:
+
+    pip install -r requirements_dev.txt
+
 To rebuild the aggregated tables, run the [cleaning pipeline](https://github.com/TomSCarter/land-registry-cleaning-pipeline), copy its output Parquet file into `data/raw/`, then run:
 
     python prepare_data.py
