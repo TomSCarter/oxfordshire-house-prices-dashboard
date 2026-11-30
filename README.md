@@ -77,6 +77,10 @@ To rebuild the aggregated tables, run the [cleaning pipeline](https://github.com
     ├── notebooks/           # exploration and chart development
     └── logs/                # daily notes and decisions
 
+## How this was built
+
+I used Claude as a tutor and reviewer. It suggested the code structure, reviewed my analysis, charts and wording, explained Streamlit and Plotly features, suggested some analytical approaches, such as comparing within property type and indexing months against their own year, talked me through deployment, and drafted parts of the documentation, including this README, which I edited. I wrote the code, apart from a few small snippets, and made the final decisions on the questions, methods and findings. Backlog items that came from Claude's reviews are marked as such.
+
 ## Data and licences
 
 Only district-level and county-level summary tables are published here, with no addresses, postcodes or individual sales.
