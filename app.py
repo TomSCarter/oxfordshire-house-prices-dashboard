@@ -4,6 +4,9 @@ from charts import district_price_chart, historical_volume_chart, historical_pri
 
 st.set_page_config(page_title='Oxfordshire house prices dashboard', layout='wide')
 
+user_agent = (st.context.headers.get('User-Agent') or '').lower()
+is_mobile = 'mobile' in user_agent
+
 @st.cache_data
 def load_table(path):
     return pd.read_parquet(path)
