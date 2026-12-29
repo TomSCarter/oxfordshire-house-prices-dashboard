@@ -12,6 +12,10 @@ VOLUME_LINE_COLOR = '#1f77b4'
 PALE_GREY = "#d9dcdeff"
 HIDE_BAR = {'displayModeBar': False}
 
+DESKTOP = {'font_size': FONT_SIZE, 'margin_t':0}
+MOBILE = {'font_size': 13, 'legend_orientation': 'h', 'legend_y':-0.2, 'legend_title_text':None, 'margin_t': 0, 'margin_r': 10, 'xaxis_title_font_size': 13}
+
+
 # ANNOTATIONS
 
 ANNOTATIONS = [['2016-03-01', 
@@ -21,15 +25,16 @@ ANNOTATIONS = [['2016-03-01',
 ['2025-03-01', 1500, "Thresholds reduced", 1800]]
 
 # CHART 1
-def district_price_chart(df):
+def district_price_chart(df, is_mobile=False):
+
+    style = MOBILE if is_mobile else DESKTOP
 
     df = df.sort_values(['district_median_£_per_m2'])
     district_order = list(df['district'].unique())
     fig = px.scatter(df, 
             x= '£_per_m²', 
             y='district', 
-            color='property_type', 
-                
+            color='property_type',  
             category_orders={'district':district_order, 
                                 'property_type':['Detached', 'Semi-detached', 'Terraced', 'Flat']},
             template= TEMPLATE,
@@ -38,13 +43,7 @@ def district_price_chart(df):
             color_discrete_sequence=COLOR_PALETTE)
     fig.update_xaxes(title_text='Median price per m² floor area', tickprefix='£', tickformat=',')
     fig.update_yaxes(title_text=None, showgrid=False)
-    fig.update_layout(title_text='Cherwell is the least expensive district per m² for every property type',
-                    title_subtitle_text='Median price per m², standard market sales (cat. A), Oxfordshire, 2023–2025',
-                    title_font_size=TITLE_FONT_SIZE,
-                    font_size=FONT_SIZE,
-                    margin_t=100,
-                    plot_bgcolor='white',
-                    title_x=0)
+    fig.update_layout(plot_bgcolor='white', **style)
     fig.update_traces(marker_size=12,
                     hovertemplate='<b>%{customdata[0]}, %{y}</b><br>Median £%{x:,.0f} per m²<br>%{customdata[1]} sales<extra></extra>')
     return fig
@@ -62,7 +61,8 @@ def historical_volume_chart(df):
                     nticks=20, 
                     ticklabelstep=2, 
                     range=['2015-01-01','2026-01-01'], 
-                    rangeslider_visible=True)
+                    rangeslider_visible=True,
+                    rangeslider_range=['2015-01-01','2026-01-01'])
     fig.update_yaxes(title_text="Monthly number of sales", 
                     range=[0, 2500],
                     tickformat=',')
