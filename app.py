@@ -25,7 +25,9 @@ st.subheader("""Where is space cheapest in Oxfordshire?""")
 st.markdown("""**Finding**: Cherwell has the cheapest space, where flats cost just £3,100 per m² compared to £6,300 per m² for detached Oxford properties. 
 Across all districts flats are cheapest and detached houses most expensive. In Oxford terraced houses cost about 6% more per m² than semi-detached, which is the reverse of most other districts. This could reflect town centre terraces vs suburban semis.""")
 st.markdown("""**Recommendation**: For the most floor area per £, look at flats in Cherwell, Vale of White Horse and West Oxfordshire. In Oxford semi-detached houses offer more space for the money than terraced. These are district-wide medians, so prices within a district will vary by location.""")
-st.plotly_chart(district_price_chart(price_district_table), width='stretch', theme=None, config=HIDE_BAR)
+st.markdown("""##### Cherwell is the least expensive district per m² for every property type""")
+st.caption("""Median price per m², standard market sales (cat. A), Oxfordshire, 2023–2025""")
+st.plotly_chart(district_price_chart(price_district_table, is_mobile), width='stretch', theme=None, config=HIDE_BAR)
 
 st.subheader("""What has been the overall price/volume trend since 2015?""")
 st.markdown("""**Finding**: When a tax increase is implemented sales are brought forward to avoid the change, resulting in a spike in sales volume in the months before followed by a corresponding drop. 
